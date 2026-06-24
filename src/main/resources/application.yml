@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: dottutor-backend
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/dottutor}
+      auto-index-creation: true
+  jackson:
+    default-property-inclusion: non_null
+
+server:
+  port: ${SERVER_PORT:8080}
+
+# Application-specific settings
+app:
+  jwt:
+    # Override in production via the APP_JWT_SECRET env var. Must be at least 32 bytes (256 bits) for HS256.
+    secret: ${APP_JWT_SECRET:dottutor-dev-secret-change-me-in-production-0123456789}
+    # Token validity in milliseconds (default: 24 hours)
+    expiration-ms: ${APP_JWT_EXPIRATION_MS:86400000}
+  cors:
+    # Comma-separated list of allowed origins for the frontend
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}
+  seed:
+    # Seed demo users and subjects on startup
+    enabled: ${APP_SEED_ENABLED:true}
+
+logging:
+  level:
+    org.springframework.data.mongodb.core.MongoTemplate: INFO
