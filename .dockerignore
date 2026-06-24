@@ -1,0 +1,11 @@
+.git
+.gitignore
+.gradle
+build
+*.log
+.idea
+.vscode
+HELP.md
+DEPLOYMENT.md
+README.md
+.github
